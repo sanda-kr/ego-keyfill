@@ -1,0 +1,38 @@
+[package]
+name = "ego-keyfill"
+version = "0.1.0"
+edition = "2024"
+authors = ["SANDA Inc. <official.sanda.kr@gmail.com>"]
+description = "Zero-LLM-exposure local OS Keychain blind autofill CLI & MCP server for AI browser agents (ego-browser + Chrome CDP)"
+license = "MIT"
+repository = "https://github.com/sanda-kr/ego-keyfill"
+readme = "README.md"
+keywords = ["mcp", "security", "keychain", "browser-automation", "ai-agents"]
+categories = ["command-line-utilities", "authentication", "development-tools"]
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }
+data-encoding = "2"
+hex = "0.4"
+hmac = "0.12"
+libc = "0.2"
+rand = "0.8"
+rpassword = "7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+tungstenite = { version = "0.24", default-features = false, features = ["handshake"] }
+url = "2"
+zeroize = { version = "1", features = ["derive"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "3"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service", "windows-native"] }
+
+[dev-dependencies]
+tempfile = "3"
